@@ -1,8 +1,17 @@
 # msp-snap
 
+[![CI](https://github.com/Kaathihan/msp-snap/actions/workflows/ci.yml/badge.svg)](https://github.com/Kaathihan/msp-snap/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/Kaathihan/msp-snap/actions/workflows/codeql.yml/badge.svg)](https://github.com/Kaathihan/msp-snap/actions/workflows/codeql.yml)
+
 **Ticket-Ready Endpoint & Network "Flight Recorder" for MSP Tier 1–3 Technicians.**
 
 `msp-snap` is a zero-dependency Python 3.11+ CLI diagnostic tool that captures a point-in-time snapshot of an endpoint's OS, network routing, DNS resolution (System vs DNS-over-HTTPS), TLS certificate health, proxy environment, top resource processes, and recent critical system errors — with automatic PII/secret redaction — and renders ticket-ready Markdown, atomic JSON, and self-contained HTML reports.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
+  <img alt="msp-snap terminal preview" src="assets/hero-light.svg" width="880">
+</picture>
 
 ---
 
@@ -81,6 +90,20 @@ msp-snap diff baseline.json current.json --md diff.md
 | `login.microsoftonline.com` | **OK** | `20.190.151.1, 40.126.1.10` | `20.190.151.1, 40.126.1.10` | 4.2 ms | 19.4 ms |
 | `outlook.office365.com` | **OK** | `52.96.165.130` | `52.96.165.130` | 3.8 ms | 21.0 ms |
 ```
+
+---
+
+## Field Use Cases
+
+### 1. Tier 1 Escalation with Automatic Secret & IP Redaction
+- **Scenario:** A remote finance user reports intermittent Microsoft 365 login timeouts, and Tier 1 needs to escalate full endpoint telemetry to Tier 3 without leaking bearer tokens or internal RFC 1918 subnets into the PSA ticket.
+- **Command:** `msp-snap capture --out snap.json --md ticket.md --html report.html --hosts login.microsoftonline.com,outlook.office365.com --redact-ips`
+- **Outcome:** Generates a sanitized `ticket.md` and self-contained `report.html` showing System DNS vs. DoH parity, TLS certificate health, and top processes with internal IPv4s and secrets automatically redacted.
+
+### 2. Split-DNS & Proxy Regression After VPN Client Update
+- **Scenario:** Following a VPN client upgrade, users on a branch subnet fail to reach internal SaaS portals while public internet works.
+- **Command:** `msp-snap diff baseline.json current.json --md diff.md`
+- **Outcome:** Pinpoints the exact routing, proxy environment variable, or System-vs-DoH DNS divergence between the healthy baseline and the broken endpoint in a concise `diff.md` report.
 
 ---
 

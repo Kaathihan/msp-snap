@@ -107,6 +107,20 @@ msp-snap diff baseline.json current.json --md diff.md
 
 ---
 
+## Runnable Examples
+
+End-to-end runnable scripts and sample output are available in [`examples/`](examples/):
+
+- [`examples/demo.sh`](examples/demo.sh) — Bash demo script (captures a redacted snapshot into a temporary directory)
+- [`examples/demo.ps1`](examples/demo.ps1) — Windows PowerShell equivalent
+- [`examples/sample-ticket.md`](examples/sample-ticket.md) — Real generated Markdown ticket report (with `--redact-ips`)
+
+```bash
+./examples/demo.sh
+```
+
+---
+
 ## Running Tests
 
 ```bash
